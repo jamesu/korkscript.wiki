@@ -30,5 +30,18 @@ When using the array syntax, you need to first define a type for the base name. 
 %a[123] = 1,2,3; // %a[123] i.e. %a123 is now 1,2,3 and TypePoint3F
 ```
 
+## How do I define them... in objects?
 
+In Torquescript, field types in objects could only be defined in C++, and they didn't work with dynamic fields. In Korkscript, dynamic fields can now be assigned types.
+
+Typed dynamic fields mostly work the same as their static counterparts. In order to define them, simply use the following syntax when creating an object:
+
+```
+%foo = new ScriptObject() {
+   a : TypePoint3F = 1,2,3;
+};
+echo(%foo.a * 2); // should ideally print 2 4 6
+```
+
+Currently this is the only way to add dynamic typed fields onto an object.
 
