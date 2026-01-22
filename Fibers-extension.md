@@ -46,16 +46,49 @@ In addition to the fiber state, any code blocks currently used in any of the run
 The following fiber related APIs are implemented in the VM:
 
 ### `void setCurrentFiberMain();`
+
+Sets the currently finning fiber to the main one.
+
 ### `void setCurrentFiber(FiberId fiber);`
-   ### `FiberId createFiber(void* userPtr = NULL);`
-   ### `FiberId getCurrentFiber();`
-   ### `FiberRunResult::State getCurrentFiberState();`
-   ### `void clearCurrentFiberError();`
-   ### `void* getCurrentFiberUserPtr();`
-   ### `void cleanupFiber(FiberId fiber);`
-   ### `void suspendCurrentFiber();`
-   ### `void throwFiber(U32 mask);`
-   ### `bool getCurrentFiberFileLine(StringTableEntry* outFile, U32* outLine);`
-   ### `FiberRunResult resumeCurrentFiber(ConsoleValue value);`
 
+Sets the currently finning fiber to `fiber`.
 
+### `FiberId createFiber(void* userPtr = NULL);`
+
+Creates a new fiber. Supply `userPtr` if you require extra state in your scheduler.
+
+### `FiberId getCurrentFiber();`
+
+Gets the id of the current active fiber.
+
+### `FiberRunResult::State getCurrentFiberState();`
+
+Gets the current fiber state which is one of `INACTIVE`, `RUNNING`, `SUSPENDED`, `ERROR`, `FINISHED`
+
+### `void clearCurrentFiberError();`
+
+Clears any error state set in the current fiber.
+
+### `void* getCurrentFiberUserPtr();`
+
+Gets the user pointer set in the related `createFiber` function for the current fiber.
+
+### `void cleanupFiber(FiberId fiber);`
+
+Cleans up everything active in the specified `fiber`.
+
+### `void suspendCurrentFiber();`
+
+Suspends the current fiber, intended to be used in wrapped functions. Anything you return from your function will be considered the yield value of the fiber.
+
+### `void throwFiber(U32 mask);`
+
+Throws the specified `mask` exception code in the current fiber. May end execution.
+
+### `bool getCurrentFiberFileLine(StringTableEntry* outFile, U32* outLine);`
+
+Gets the current file and line being executed by the fiber.
+
+### `FiberRunResult resumeCurrentFiber(ConsoleValue value);`
+
+Resumes a suspended fiber. `value` is the value that will be returned from whatever wrapped function the interpreter originally yielded to.
