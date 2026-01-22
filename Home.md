@@ -1,0 +1,14 @@
+Korkscript is a scripting language based on the original TorqueScript, adding various improvements while maintaining compatibility with older scripts.
+
+For now this wiki describes extensions added onto TorqueScript. If you need an overview of the original language, [The Torque2D Wiki](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial) has an excellent overview.
+
+## Extensions
+
+The following extensions are available:
+
+* [[Typed values extension]]
+* [[Exceptions extension]]
+
+## Is it usable?
+
+Korkscript currently has an extensive API to embed into a project. However there are still a few issues with the design of the API remaining, so use at your own risk.
