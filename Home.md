@@ -7,7 +7,9 @@ For now this wiki describes extensions added onto TorqueScript. If you need an o
 The following extensions are available:
 
 * [[Typed values extension]]
+* [[Tuples extension]]
 * [[Exceptions extension]]
+* [[Fibers extension]]
 
 ## Is it usable?
 
