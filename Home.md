@@ -10,6 +10,7 @@ The following extensions are available:
 * [[Tuples extension]]
 * [[Exceptions extension]]
 * [[Fibers extension]]
+* [[Eggscript string interpolation]]
 
 ## Is it usable?
 
