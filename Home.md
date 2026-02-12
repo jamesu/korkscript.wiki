@@ -12,6 +12,16 @@ The following extensions are available:
 * [[Fibers extension]]
 * [[Eggscript string interpolation]]
 
+## Embedding
+
+A lower level API as well as a more C++ focussed api derived from the original Torque bindings is provided. 
+Starting points for embedding are:
+
+* [Basic embedding example](Embed-Example)
+* [Defining new functions](Embed-Functions)
+* [Defining new classes](Embed-Classes)
+* [Defining new types](Embed-Types)
+
 ## Is it usable?
 
 Korkscript currently has an extensive API to embed into a project. However there are still a few issues with the design of the API remaining, so use at your own risk.
