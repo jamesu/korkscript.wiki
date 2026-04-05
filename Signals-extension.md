@@ -7,6 +7,7 @@ For example:
 ```
 signal MyObject::testSignal(); // defines a signal with no extra args
 
+// Handler for testSignal being invoked on a SomeOtherObject object
 function SomeOtherObject::onTestSignal(%this)
 {
    echo(%this.getName() SPC "got test signal");
@@ -16,6 +17,7 @@ new MyObject(Signaller)
 {
 };
 
+// Add some objects which will listen for testSignal
 for ($i=0; %i<2; $i++)
 {
    $obj = new SomeOtherObject(Receiver @ $i) {
@@ -23,6 +25,7 @@ for ($i=0; %i<2; $i++)
    Signaller.addListener(testSignal, %obj, onTestSignal);
 }
 
+// Invoke the signal
 Signaller.testSignal();
 ```
 
