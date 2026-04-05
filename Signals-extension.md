@@ -1,0 +1,54 @@
+## What are signals?
+
+Signals are an implementation of the Observer pattern. They allow an object to dispatch a function call to several listener objects.
+
+For example:
+
+```
+signal MyObject::testSignal(); // defines a signal with no extra args
+
+function SomeOtherObject::onTestSignal(%this)
+{
+   echo(%this.getName() SPC "got test signal");
+}
+
+new MyObject(Signaller)
+{
+};
+
+for ($i=0; %i<2; $i++)
+{
+   $obj = new SomeOtherObject(Receiver @ $i)
+   {
+   };
+   signaller.addListener(testSignal, %listenerB, onTestSignal);
+}
+
+Signaller.testSignal();
+```
+
+Should print:
+
+```
+Receiver0 got test signal
+Receiver1 got test signal
+```
+
+Signals can accept parameters besides the implicit `%this` parameter which can optionally be specified in the signal declaration e.g.:
+
+```
+signal MyObject::testSignal(%this); // %this can be explicitly specified but doesn't change behavior
+signal MyObject::testSignal1Param(%a); // %this is implicitly added
+signal MyObject::testSignal1ParamThis(%this, %a); // acts same as testSignal1Param
+```
+
+
+
+## Handling signals in embedded code
+
+To implement handling signals in your objects, implement `ObjectSignalsInterface` in the associated `ClassInfo` struct. This basically handles forwarded function calls from your object when you call the signal method defined in the Namespace.
+
+You must provide your own methods and storage to register listener objects with your object. The VM just performs notification through `ObjectSignalsInterface` that your signal needs to be invoked.
+
+A signal interface implementation is optional. For `torqueSim`, an example implementation has been provided.
+
