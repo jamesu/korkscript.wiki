@@ -10,7 +10,7 @@ The following extensions are available:
 * [[Tuples extension]]
 * [[Exceptions extension]]
 * [[Fibers extension]]
-* [[Signals extention]]
+* [[Signals extension]]
 * [[Eggscript string interpolation]]
 
 ## Embedding
