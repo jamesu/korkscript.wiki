@@ -1,6 +1,6 @@
 ## What are signals?
 
-Signals are an implementation of the Observer pattern. They allow an object to dispatch a function call to several listener objects.
+Signals are an implementation of the Observer pattern. They allow an object to dispatch a function call to several listener objects. Signals are defined by the `signal` keyword, and you invoke them by simply calling the signal like you would any namespace function.
 
 For example:
 
@@ -41,6 +41,7 @@ signal MyObject::testSignal1Param(%a); // %this is implicitly added
 signal MyObject::testSignal1ParamThis(%this, %a); // acts same as testSignal1Param
 ```
 
+From native code, you may also use the `triggerNamespaceSignal` function to manually invoke a signal dispatch.
 
 
 ## Handling signals in embedded code
