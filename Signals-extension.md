@@ -18,8 +18,7 @@ new MyObject(Signaller)
 
 for ($i=0; %i<2; $i++)
 {
-   $obj = new SomeOtherObject(Receiver @ $i)
-   {
+   $obj = new SomeOtherObject(Receiver @ $i) {
    };
    signaller.addListener(testSignal, %listenerB, onTestSignal);
 }
