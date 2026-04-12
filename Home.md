@@ -11,6 +11,7 @@ The following extensions are available:
 * [[Exceptions extension]]
 * [[Fibers extension]]
 * [[Signals extension]]
+* [[Classes extension]]
 * [[Eggscript string interpolation]]
 
 ## Embedding
