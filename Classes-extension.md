@@ -43,7 +43,7 @@ class Truck : Vehicle {}; // contains all fields in vehicle
 
 The default base class for script classes can be defined when creating the vm via the `defaultScriptClass` field in `KorkApi::Config`.
 
-## Relation to ScriptObject and `class` fields in torqueSim
+## Relation to ScriptObject and class fields in torqueSim
 
 For `torqueSim`, this feature basically acts as a replacement for any case in which you would normally use `ScriptObject` or the relevant class fields to establish namespace linkage.
 
