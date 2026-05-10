@@ -12,6 +12,7 @@ The following extensions are available:
 * [[Fibers extension]]
 * [[Signals extension]]
 * [[Classes extension]]
+* [[Advanced fields extension]]
 * [[Eggscript string interpolation]]
 
 ## Embedding
